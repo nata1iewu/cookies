@@ -6,6 +6,7 @@ var BAKES = [
         blurb: "pistachio butter + kataifi center wrapped in chewy chocolate marshmallow",
         img: "images/matcha-truffle.webp",
         anim: "",
+        rating: 9,
         recipe: `<b>Ingredients</b>
 • marshmallow
 • cocoa powder
@@ -33,6 +34,7 @@ Assembly:
         blurb: "banana pudding buttercream + nilla wafer and slice of banana",
         img: "images/banana-plate.webp",
         anim: "",
+        rating: 7.5,
         recipe: `Ingredients
 • 
 • 
@@ -48,6 +50,7 @@ Steps
         blurb: "thai tea flavor + white chocolate chips",
         img: "images/cookie.webp",
         anim: "",
+        rating: 8.5,
         recipe: `<b>Ingredients</b>
 • 2 sticks butter
 • 1.5 cups sugar
@@ -66,7 +69,9 @@ Steps
 • Add 1 egg, 3 tbsp milk powder (optional), 2 tsp vanilla, 1/2 tsp baking soda, 4 tbsp of thai tea leaves, and 3/4 tsp salt.
 • Mix in 2 cups flour, then fold in 8 oz white chocolate.
 • Form dough into 1/3 cup (100g) mounds. Freeze for at least 30 minutes.
-• Preheat oven to 350°F. Bake 4 cookies at a time for 10 minutes.`,
+• Preheat oven to 350°F. Bake 4 cookies at a time for 10 minutes.
+
+credits to Ryan Nordheimer!`,
         notes: "- chill longer than 30 mins otherwise they expand too much"
     },
     {
@@ -75,13 +80,16 @@ Steps
         blurb: "cinnamon sugar coating with yummy cheesecake filling inside",
         img: "images/cream-filled-chocolate.webp",
         anim: "",
-        recipe: `Ingredients
+        rating: 9.1,
+        recipe:
+            `Ingredients
 • 
 • 
 
 Steps
 1. 
-2. `,
+2.
+credits to @sweetmelibakery on instagram `,
         notes: ""
     },
     {
@@ -90,6 +98,7 @@ Steps
         blurb: "banana bread but a cookie",
         img: "images/banana-bread.webp",
         anim: "",
+        rating: 6,
         recipe: `Ingredients
 • 
 • 
@@ -105,6 +114,7 @@ Steps
         blurb: "chocolate chip and brownie dough with graham cracker bottom and gooey marshmallow + chocolate center",
         img: "images/smores.webp",
         anim: "",
+        rating: 6.5,
         recipe: `Ingredients
 • 
 • 
@@ -120,6 +130,7 @@ Steps
         blurb: "sweet potato crinkle cookie with a chewy mochi center",
         img: "images/ppsp.webp",
         anim: "",
+        rating: 7.5,
         recipe: `Ingredients
 • 
 • 
@@ -135,6 +146,7 @@ Steps
         blurb: "regular sugar cookie but better lols",
         img: "images/sugar-cookie.webp",
         anim: "",
+        rating: 9,
         recipe: `Ingredients
 • 
 • 

@@ -501,12 +501,232 @@
         .back {
             cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9.8' fill='%23d4ab80' stroke='%234e3c2a' stroke-width='2'/%3E%3Ccircle cx='9' cy='8.5' r='1.7' fill='%234e3c2a'/%3E%3Ccircle cx='15' cy='9.5' r='1.4' fill='%234e3c2a'/%3E%3Ccircle cx='8' cy='14' r='1.5' fill='%234e3c2a'/%3E%3Ccircle cx='13' cy='13.5' r='1.8' fill='%234e3c2a'/%3E%3Ccircle cx='15.8' cy='15.5' r='1.3' fill='%234e3c2a'/%3E%3C/svg%3E") 14 14, pointer;
         }
+
+        /* Oven entrance */
+        #entrance {
+            position: fixed;
+            inset: 0;
+            z-index: 10;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            background: var(--bg);
+        }
+
+        .oven-scene {
+            width: min(76vw, 340px, 55vh);
+            text-align: center;
+        }
+
+        .oven-button {
+            display: block;
+            width: 100%;
+            padding: 0;
+            border: 0;
+            background: none;
+            color: inherit;
+            perspective: 900px;
+            transform-origin: 50% 57%;
+        }
+
+        .oven-body {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1.12;
+            border: 3px solid #424345;
+            border-radius: 12% 12% 8% 8%;
+            background: #a3a5a7;
+            box-shadow: inset 0 0 0 5px #c9cbcd, 5px 7px 0 #424345;
+        }
+
+        .oven-feet {
+            position: absolute;
+            inset: 100% 9% auto;
+            height: 5%;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .oven-feet i {
+            width: 13%;
+            background: #424345;
+            border-radius: 0 0 5px 5px;
+        }
+
+        .oven-controls {
+            position: absolute;
+            inset: 7% 8% auto;
+            height: 17%;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 8%;
+        }
+
+        .oven-brand {
+            margin-right: auto;
+            font: 400 clamp(16px, 4vw, 25px)/1 var(--sans);
+            color: #424345;
+            white-space: nowrap;
+        }
+
+        .oven-knob {
+            width: 12%;
+            aspect-ratio: 1;
+            border: 2px solid #424345;
+            border-radius: 50%;
+            background: #e0e1e2;
+            box-shadow: 2px 2px #424345;
+            position: relative;
+        }
+
+        .oven-knob::after {
+            content: '';
+            position: absolute;
+            width: 2px;
+            height: 32%;
+            background: #424345;
+            top: 10%;
+            left: 48%;
+            transform: rotate(25deg);
+        }
+
+        .oven-cavity,
+        .oven-door {
+            position: absolute;
+            inset: 29% 8% 9%;
+            border: 3px solid #424345;
+            border-radius: 10%;
+        }
+
+        .oven-cavity {
+            overflow: hidden;
+            background: radial-gradient(ellipse at 50% 20%, #ffd18a, #a75e36 65%, #533326);
+            box-shadow: inset 0 0 18px #533326;
+        }
+
+        .oven-rack {
+            position: absolute;
+            left: 9%;
+            right: 9%;
+            bottom: 17%;
+            height: 13%;
+            border: 2px solid #79513a;
+            border-radius: 5px;
+            background: repeating-linear-gradient(90deg, #b58a66 0 2px, transparent 2px 12px);
+        }
+
+        .oven-door {
+            background: #b8babc;
+            transform-origin: center bottom;
+            transition: transform .55s cubic-bezier(.22, 1, .36, 1);
+            box-shadow: 0 3px 0 #424345;
+        }
+
+        .oven-window {
+            position: absolute;
+            inset: 25% 9% 12%;
+            border: 2px solid #424345;
+            border-radius: 12%;
+            background: linear-gradient(135deg, #55585b 0%, #303235 70%);
+            overflow: hidden;
+        }
+
+        .oven-window::after {
+            content: '';
+            position: absolute;
+            inset: -30% 58% -30% 20%;
+            background: #ffffff1c;
+            transform: rotate(35deg);
+        }
+
+        .oven-handle {
+            position: absolute;
+            top: 8%;
+            left: 17%;
+            right: 17%;
+            height: 9%;
+            background: #e0e1e2;
+            border: 2px solid #424345;
+            border-radius: 99px;
+            box-shadow: 0 3px #424345;
+        }
+
+        @media (hover: hover) {
+            .oven-button:hover .oven-door {
+                transform: rotateX(-24deg);
+            }
+        }
+
+        .oven-button:focus-visible .oven-door {
+            transform: rotateX(-24deg);
+        }
+
+        #entrance.is-opening .oven-door {
+            transform: rotateX(-105deg);
+        }
+
+        .oven-hint {
+            margin: 0 0 1.5rem;
+            color: var(--ink2);
+            font-family: var(--serif);
+            font-size: 1rem;
+            transition: opacity .25s;
+        }
+
+        #entrance.is-opening .oven-hint {
+            opacity: 0;
+        }
+
+        #entrance.is-zooming .oven-button {
+            transform: scale(12);
+            transition: transform .85s cubic-bezier(.55, .05, .7, 1);
+        }
+
+        #entrance::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--bg);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .35s ease;
+        }
+
+        #entrance.is-fading::after {
+            opacity: 1;
+        }
+
+        #home.entered {
+            animation: cardPopIn .55s ease both;
+        }
     </style>
 </head>
 
 <body>
 
-    <main id="home">
+    <main id="entrance" aria-label="Welcome to the baking log">
+        <div class="oven-scene">
+            <p class="oven-hint">click to open ♡</p>
+            <button class="oven-button" id="open-oven" aria-label="Open the oven and enter the cookie collection">
+                <div class="oven-body" aria-hidden="true">
+                    <div class="oven-feet"><i></i><i></i></div>
+                    <div class="oven-controls"><span class="oven-brand">˚ʚ♡ɞ˚</span><i class="oven-knob"></i><i
+                            class="oven-knob"></i></div>
+                    <div class="oven-cavity">
+                        <div class="oven-rack"></div>
+                    </div>
+                    <div class="oven-door">
+                        <div class="oven-window"></div>
+                        <div class="oven-handle"></div>
+                    </div>
+                </div>
+            </button>
+
+        </div>
+    </main>
+
+    <main id="home" hidden>
         <div class="wrap hero">
             <h1>cookie collection</h1>
             <p>recent cookie creations · ranked highest to lowest</p>
@@ -712,14 +932,49 @@
             }
         });
 
+        var entrance = $("entrance");
+        var oven = $("open-oven");
+        var ovenTimers = [];
+        function resetOven() {
+            ovenTimers.forEach(clearTimeout);
+            ovenTimers = [];
+            entrance.classList.remove("is-opening", "is-zooming", "is-fading");
+            oven.disabled = false;
+        }
+        oven.addEventListener("click", function () {
+            if (oven.disabled) return;
+            oven.disabled = true;
+            entrance.classList.add("is-opening");
+            if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                location.hash = "home";
+                return;
+            }
+            ovenTimers.push(setTimeout(function () { entrance.classList.add("is-zooming"); }, 550));
+            ovenTimers.push(setTimeout(function () { entrance.classList.add("is-fading"); }, 1050));
+            ovenTimers.push(setTimeout(function () { location.hash = "home"; }, 1400));
+        });
+
         function route() {
             var h = location.hash.slice(1);
             var idx = SORTED_BAKES.findIndex(function (x) { return x.id === h });
             var b = idx >= 0 ? SORTED_BAKES[idx] : null;
             currentIndex = idx;
 
-            $("home").hidden = !!b;
+            var showEntrance = !b && h !== "home";
+            var fromOven = !entrance.hidden && !showEntrance;
+            entrance.hidden = !showEntrance;
+            $("home").hidden = !!b || showEntrance;
             $("detail").hidden = !b;
+            resetOven();
+            if (showEntrance) {
+                document.title = "My baking log";
+                $("home").classList.remove("entered");
+                return;
+            }
+            if (fromOven && !b) {
+                $("home").classList.add("entered");
+                track.focus({ preventScroll: true });
+            }
 
             if (!b) {
                 document.title = "My baking log";

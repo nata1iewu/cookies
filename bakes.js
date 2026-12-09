@@ -35,7 +35,7 @@ Assembly:
         title: "Banana Pudding Cookie",
         blurb: "banana pudding buttercream + nilla wafer and slice of banana",
         img: "images/banana-pudding.webp",
-        anim: "",
+        anim: "images/banana-pudding.gif",
         rating: 7.5,
         recipe: `Ingredients
 • 

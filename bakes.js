@@ -5,7 +5,7 @@ var BAKES = [
         title: "Dubai Chewy Cookie (두쫀쿠)",
         blurb: "pistachio butter + kataifi center wrapped in chewy chocolate marshmallow",
         img: "images/matcha-truffle.webp",
-        anim: "images/matcha-truffle.gif",
+        anim: "",
         recipe: `<b>Ingredients</b>
 • marshmallow
 • cocoa powder
@@ -32,7 +32,7 @@ Assembly:
         title: "Banana Pudding Cookie",
         blurb: "banana pudding buttercream + nilla wafer and slice of banana",
         img: "images/banana-plate.webp",
-        anim: "images/banana-plate.gif",
+        anim: "",
         recipe: `Ingredients
 • 
 • 
@@ -87,8 +87,8 @@ Steps
     {
         id: "banana-bread-cookie",
         title: "Banana Bread Cookie",
-        blurb: "soft spiced banana bread dough baked into a cozy cookie",
-        img: "images/placeholder-banana-bread.webp",
+        blurb: "banana bread but a cookie",
+        img: "images/banana-bread.webp",
         anim: "",
         recipe: `Ingredients
 • 
@@ -102,8 +102,8 @@ Steps
     {
         id: "smores-cookies",
         title: "S'mores Cookies (Chocolate Chip & Brownie)",
-        blurb: "chocolate chip and brownie mashup with toasted marshmallow & graham",
-        img: "images/placeholder-smores.webp",
+        blurb: "chocolate chip and brownie dough with graham cracker bottom and gooey marshmallow + chocolate center",
+        img: "images/smores.webp",
         anim: "",
         recipe: `Ingredients
 • 
@@ -117,8 +117,8 @@ Steps
     {
         id: "purple-sweet-potato-mochi",
         title: "Purple Sweet Potato Mochi Cookies",
-        blurb: "earthy ube/purple sweet potato with a chewy mochi center",
-        img: "images/placeholder-ube-mochi.webp",
+        blurb: "sweet potato crinkle cookie with a chewy mochi center",
+        img: "images/ppsp.webp",
         anim: "",
         recipe: `Ingredients
 • 
@@ -132,8 +132,8 @@ Steps
     {
         id: "sugar-cookies",
         title: "Sugar Cookies",
-        blurb: "classic sweet tender sugar cookies",
-        img: "images/placeholder-sugar-cookie.webp",
+        blurb: "regular sugar cookie but better lols",
+        img: "images/sugar-cookie.webp",
         anim: "",
         recipe: `Ingredients
 • 

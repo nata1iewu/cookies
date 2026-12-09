@@ -7,8 +7,9 @@ var BAKES = [
         blurb: "pistachio butter + kataifi center wrapped in chewy chocolate marshmallow",
         img: "images/dubai-chewy.webp",
         anim: "",
-        rating: 9,
+        rating: 9.1,
         recipe: `<b>Ingredients</b>
+        - no exact measurements because i eyeball everything with this one
 • marshmallow
 • cocoa powder
 • shredded kataifi
@@ -43,7 +44,7 @@ Assembly:
 Steps
 1. 
 2. `,
-        notes: ""
+        notes: "- the banana slice decoration browns and it looks so gross after lmfao (but still tasty)"
     },
     {
         id: "cookie",
@@ -51,7 +52,7 @@ Steps
         blurb: "thai tea flavor + white chocolate chips",
         img: "images/cookie.webp",
         anim: "",
-        rating: 8.5,
+        rating: 8.7,
         recipe: `<b>Ingredients</b>
 • 2 sticks butter
 • 1.5 cups sugar
@@ -72,7 +73,7 @@ Steps
 • Form dough into 1/3 cup (100g) mounds. Freeze for at least 30 minutes.
 • Preheat oven to 350°F. Bake 4 cookies at a time for 10 minutes.
 
-credits to Ryan Nordheimer!`,
+credits: Ryan Nordheimer`,
         notes: "- chill longer than 30 mins otherwise they expand too much"
     },
     {
@@ -81,16 +82,42 @@ credits to Ryan Nordheimer!`,
         blurb: "cinnamon sugar coating with yummy cheesecake filling inside",
         img: "images/cream-filled-chocolate.webp",
         anim: "",
-        rating: 9.1,
-        recipe: `Ingredients
-• 
-• 
+        rating: 9,
+        recipe: `<b>Ingredients</b>
+        Cookie:
+• 1/2 cup unsalted brown butter
+• 1/2 cup brown sugar
+• 3 tbsp granulated sugar
+• 1 egg at room temp
+• 1/2 tsp vanilla extract
+• 1 1/3 cup AP flour
+• 1/2 tsp baking soda
+• 1/2 tsp cinnamon
+• 1/4 tsp salt
+Cheesecake filling:
+• 3 oz cream cheese, room temp
+• 1 1/2 tbsp sugar
+• 1/4 tsp vanilla
 
-Steps
-1. 
-2.
+<b>Instructions</b>
+Cheesecake Filling:
+• Beat 3 oz cream cheese, 1 1/2 tbsp sugar, and 1/4 tsp vanilla together until smooth
+• Scoop 1/2 tbsp portions onto parchment and freeze for 30-60 mins
+
+Cookie:
+• Brown 1/2 cup unsalted butter then cool until slightly thick
+• Whisk browned butter with 1/2 cup brown sugar and 3 tbsp granulated sugar
+• Add 1 egg and 1/2 tsp vanilla extract
+• Fold in 1 1/3 cup AP flour, 1/2 tsp baking soda, 1/2 tsp cinnamon, and 1/4 tsp salt
+
+Assembly:
+• Scoop dough into 6 balls and flatten and add frozen cheesecake filling and wrap dough
+• Roll each dough ball with filling into cinnamon sugar before baking
+
+• Bake for 350°F for 10 minutes
+
 credits to @sweetmelibakery on instagram `,
-        notes: ""
+        notes: "- dorm oven bake 15 mins"
     },
     {
         id: "banana-bread-cookie",
@@ -131,14 +158,45 @@ Steps
         img: "images/ppsp.webp",
         anim: "",
         rating: 7.5,
-        recipe: `Ingredients
-• 
-• 
+        recipe: `<b>Ingredients</b>
+        Mochi:
+• 1 cup glutinous rice flour
+• 1/4 cup granulated sugar
+• 1 cup milk
+• 1 tbsp unsalted butter
+Cookie:
+• 2/3 cup granulated sugar
+• 2 large eggs at room temp
+• 6 tbsp unsalted butter melted
+• 1 tsp vanilla extract
+• 1 1/2 cup flour
+• 1/4 cup purple sweet potato powder
+• 1 tsp baking powder
+• 1/4 tsp baking soda
+• 1/4 tsp salt
+• powdered sugar + additional granulated sugar
 
-Steps
-1. 
-2. `,
-        notes: ""
+<b>Instructions</b>
+Mochi:
+• Mix together 1 cup glutinous rice flour, 1/4 cup granulated sugar, 1 cup milk, and 1 tbsp unsalted butter
+• Microwave for 2-3 minutes
+• Add 1 tbsp of unsalted butter and fold until the dough is soft and stretchy
+• Let cool slightly and divide into 12 pieces and set aside
+
+Cookie:
+• Mix 2/3 cup granulated sugar, 2 large eggs until smooth
+• Add 6 tbsp melted unsalted butter and 1 tsp vanilla extract
+• Sift in 1 1/2 cup flour, 1/4 cup purple sweet potato powder, 1 tsp baking powder, 1/4 tsp baking soda, and 1/4 tsp salt
+• Mix until fully incorporated and then chill for at least an hour
+
+Assembly:
+• Divide cookie dough into 12 pieces, around 2 tbsp per, flatten dough and place mochi in center and wrap
+• Roll into a ball and then roll in granulated sugar before coating generously with powdered sugar
+
+• Bake at 350°F for 8-10 minutes
+
+credits: @sophiah_lim on tiktok`,
+        notes: "- mochi starts to harden by day 4 of sitting out lol"
     },
     {
         id: "sugar-cookies",
@@ -147,13 +205,33 @@ Steps
         img: "images/sugar-cookie.webp",
         anim: "",
         rating: 9,
-        recipe: `Ingredients
-• 
-• 
+        recipe: `<b>Ingredients</b>
+• 3/4 cup unsalted butter at room temp
+• 3/4 cup granulated sugar
+• 1/2 cup light brown sugar
+• 1 egg at room temp
+• 2 tsp vanilla extract
+• 2 1/3 cup AP flour
+• 1/2 tsp baking powder
+• 1/2 tsp baking soda
+• 1 tsp salt
 
-Steps
-1. 
-2. `,
-        notes: ""
+<b>Instructions</b>
+Wet Ingredients:
+• Beat 3/4 cup unsalted butter, 3/4 cup granulated sugar, and 1/2 cup light brown sugar for 2-3 mins
+• Add 1 egg and 2 tsp vanilla extract and beat until fully mixed
+
+Dry Ingredients:
+• Whisk together 2 1/3 cup AP flour, 1/2 tsp baking powder, 1/2 tsp baking soda, and 1 tsp salt
+
+• Add dry to wet and fold ingredients together until fully mixed
+• Portion cookie dough using a scoop onto a lined baking sheet
+• Freeze for at least 30 mins
+
+• Bake at 350°F for 10 mins
+
+credits: sorry idk where i got this recipe from
+`,
+        notes: "- 12 minutes on oven top rack and 10 minutes on oven bottom rack"
     }
 ];

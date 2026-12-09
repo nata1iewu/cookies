@@ -450,7 +450,12 @@
 
         @media(min-width:820px) {
             .cols {
-                grid-template-columns: 1fr 1fr;
+                grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+                align-items: stretch;
+            }
+
+            .cols .recipe-left {
+                grid-template-rows: auto 1fr;
             }
         }
 
@@ -468,10 +473,24 @@
             color: var(--cocoa);
         }
 
+        .recipe-left {
+            display: grid;
+            gap: 1.5rem;
+            min-width: 0;
+        }
+
+        .cols>.sheet {
+            min-width: 0;
+        }
+
         .sheet .entry {
             min-height: 9rem;
             white-space: pre-wrap;
             border-radius: 10px;
+        }
+
+        .cols .sheet .entry {
+            min-height: 0;
         }
 
         .sheet .entry:empty::before {
@@ -769,6 +788,57 @@
         .reviews small {
             color: var(--ink2);
         }
+
+        /* Cookie bite: a real clipped silhouette with a matching SVG outline. */
+        .bite-wrap {
+            position: relative;
+            min-width: 0;
+            isolation: isolate;
+        }
+
+        .bite-wrap>.frame,
+        .bite-wrap>.reviews {
+            position: relative;
+            z-index: 1;
+        }
+
+        .bite-wrap>.reviews {
+            margin-bottom: 0;
+        }
+
+        .bite-wrap.review-wrap {
+            margin-bottom: 3rem;
+        }
+
+        .bite-wrap.bite-ready>.frame,
+        .bite-wrap.bite-ready>.reviews {
+            border-color: transparent;
+            box-shadow: none;
+        }
+
+        .bite-outline {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .bite-shadow {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .bite-wrap:focus-within .bite-outline {
+            overflow: visible;
+        }
     </style>
 </head>
 
@@ -809,13 +879,13 @@
                 <button id="next" aria-label="Next treat">›</button>
             </div>
         </div>
-        <p class="foot">special shoutout to tiktok recipes and my dorm oven</p>
+        <p class="foot">special shoutout to tiktok recipes and ucsd oven</p>
     </main>
 
     <main id="detail" hidden>
         <div class="wrap">
             <div class="dbar">
-                <a class="back" href="#home">back to all bakes</a>
+                <a class="back" href="#home">Back to all bakes</a>
                 <div class="dnav">
                     <button class="dnav-btn" id="dprev" aria-label="Previous recipe">‹</button>
                     <span class="dcount" id="dcount"></span>
@@ -832,13 +902,19 @@
                 </div>
             </div>
             <div class="cols">
+                <div class="recipe-left">
+                    <section class="sheet">
+                        <h2>Ingredients</h2>
+                        <div class="entry" id="ingredients"></div>
+                    </section>
+                    <section class="sheet">
+                        <h2>My notes</h2>
+                        <div class="entry" id="notes"></div>
+                    </section>
+                </div>
                 <section class="sheet">
-                    <h2>Recipe</h2>
-                    <div class="entry" id="recipe"></div>
-                </section>
-                <section class="sheet">
-                    <h2>My notes</h2>
-                    <div class="entry" id="notes"></div>
+                    <h2>Instructions</h2>
+                    <div class="entry" id="instructions"></div>
                 </section>
             </div>
             <section class="sheet reviews" id="cookie-reviews" aria-labelledby="review-title" tabindex="-1">
@@ -1096,10 +1172,15 @@
             $("dtitle").textContent = b.title;
             $("dblurb").textContent = b.blurb;
 
-            var r = $("recipe"), n = $("notes");
-            r.dataset.ph = "Recipe coming soon";
+            var ingredients = $("ingredients"), instructions = $("instructions"), n = $("notes");
+            ingredients.dataset.ph = "Ingredients coming soon";
+            instructions.dataset.ph = "Instructions coming soon";
             n.dataset.ph = "Notes coming soon";
-            r.innerHTML = b.recipe || "";
+            var recipe = (b.recipe || "").replace(/\r\n/g, "\n");
+            recipe = recipe.replace(/^\s*(?:<b>\s*)?Ingredients(?:\s*<\/b>)?[ \t]*:?[^\S\n]*\n/i, "");
+            var heading = /(?:^|\n)[ \t]*(?:<b>\s*)?(?:Instructions|Steps)(?:\s*<\/b>)?[ \t]*:?[ \t]*(?:\n|$)/i.exec(recipe);
+            ingredients.innerHTML = (heading ? recipe.slice(0, heading.index) : "").trim();
+            instructions.innerHTML = (heading ? recipe.slice(heading.index + heading[0].length) : recipe).trim();
             n.innerHTML = b.notes || "";
 
             window.scrollTo(0, 0);
@@ -1150,6 +1231,43 @@
                 finally { if (token === generation) { pending = false; submit.disabled = false; } }
             });
             window.addEventListener('hashchange', routeReviews); routeReviews();
+        })();
+    </script>
+
+    <script>
+        (() => {
+            const ns = 'http://www.w3.org/2000/svg';
+            for (const [id, image] of [['frame', true], ['cookie-reviews', false]]) {
+                const el = document.getElementById(id);
+                const wrap = document.createElement('div');
+                wrap.className = 'bite-wrap' + (image ? '' : ' review-wrap');
+                el.before(wrap); wrap.append(el);
+                function layer(cls) {
+                    const svg = document.createElementNS(ns, 'svg');
+                    svg.setAttribute('class', cls); svg.setAttribute('aria-hidden', 'true');
+                    const path = document.createElementNS(ns, 'path'); svg.append(path); wrap.append(svg);
+                    return { svg, path };
+                }
+                const shadow = layer('bite-shadow'), outline = layer('bite-outline');
+                function draw() {
+                    const w = el.offsetWidth, h = el.offsetHeight;
+                    if (!w || !h) return;
+                    const r = image ? 32 : 20, bl = image ? 8 : 20;
+                    const b = Math.min(image ? 62 : 44, w * .19, h * .28);
+                    const x = w - 1, y = h - 1, t = 1;
+                    // Three inward circular scallops, joined at their cusps.
+                    const d = `M ${r} ${t} H ${x - b} Q ${x - b * 1.12} ${b * .32} ${x - b * .72} ${b * .38} Q ${x - b * .84} ${b * .76} ${x - b * .43} ${b * .72} Q ${x - b * .36} ${b * 1.08} ${x} ${b} V ${y - r} Q ${x} ${y} ${x - r} ${y} H ${bl} Q 1 ${y} 1 ${y - bl} V ${r} Q 1 1 ${r} 1 Z`;
+                    el.style.clipPath = `path('${d}')`;
+                    for (const l of [shadow, outline]) l.svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+                    outline.path.setAttribute('d', d); outline.path.setAttribute('fill', 'none');
+                    outline.path.setAttribute('stroke', image ? 'var(--cocoa)' : 'var(--line)');
+                    outline.path.setAttribute('stroke-width', '2'); outline.path.setAttribute('stroke-linejoin', 'round');
+                    shadow.path.setAttribute('d', d); shadow.path.setAttribute('fill', image ? 'var(--cocoa)' : 'rgba(78,60,42,.14)');
+                    shadow.path.setAttribute('transform', image ? 'translate(8 8)' : 'translate(4 4)');
+                    wrap.classList.add('bite-ready');
+                }
+                new ResizeObserver(draw).observe(el); draw();
+            }
         })();
     </script>
 </body>

@@ -666,6 +666,17 @@
             transform: rotateX(-105deg);
         }
 
+        .oven-title {
+            margin: 0 0 .65rem;
+            font: 400 clamp(1.65rem, 5vw, 2.65rem)/1.12 var(--serif);
+            color: var(--cocoa);
+            transition: opacity .25s;
+        }
+
+        #entrance.is-opening .oven-title {
+            opacity: 0;
+        }
+
         .oven-hint {
             margin: 0 0 1.5rem;
             color: var(--ink2);
@@ -765,6 +776,7 @@
 
     <main id="entrance" aria-label="Welcome to the baking log">
         <div class="oven-scene">
+            <h1 class="oven-title">nat's cookie collection</h1>
             <p class="oven-hint">click to open ♡</p>
             <button class="oven-button" id="open-oven" aria-label="Open the oven and enter the cookie collection">
                 <div class="oven-body" aria-hidden="true">
@@ -1097,44 +1109,48 @@
         window.addEventListener("hashchange", route);
         route();
     </script>
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-        import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-        const db = getFirestore(initializeApp({ apiKey: "AIzaSyD3y3ulyBJxzviaS8xRz0CRa-j6oBrH2ys", authDomain: "nats-cookies.firebaseapp.com", projectId: "nats-cookies", storageBucket: "nats-cookies.firebasestorage.app", messagingSenderId: "712721113140", appId: "1:712721113140:web:079290a9df957ffd87aa61" }));
-        const el = id => document.getElementById(id);
-        const form = el('review-form'), submit = el('review-submit'), status = el('review-status'), list = el('review-list'), average = el('review-average');
-        let active = null, unsubscribe = null, generation = 0, pending = false;
-        function loadReviews() {
-            const id = location.hash.slice(1);
-            if (id === active) return;
-            pending = false; generation++; const token = generation;
-            if (unsubscribe) unsubscribe(); unsubscribe = null;
-            active = BAKES.some(b => b.id === id) ? id : null;
-            form.reset(); list.replaceChildren(); status.textContent = ''; submit.disabled = true;
-            if (!active) return;
-            average.textContent = 'Loading reviews…';
-            unsubscribe = onSnapshot(query(collection(db, 'cookies', active, 'reviews'), orderBy('createdAt', 'desc')), snap => {
-                if (token !== generation) return;
-                list.replaceChildren(); let total = 0, count = 0;
-                snap.forEach(doc => {
-                    const r = doc.data(); if (typeof r.rating !== 'number' || !Number.isFinite(r.rating) || r.rating < 0 || r.rating > 10) return; total += r.rating; count++;
-                    const article = document.createElement('article'), head = document.createElement('div'), name = document.createElement('strong'), score = document.createElement('span'), thoughts = document.createElement('p');
-                    head.className = 'review-head'; name.textContent = r.name; score.textContent = '★ ' + r.rating + '/10'; thoughts.textContent = r.thoughts; head.append(name, score); article.append(head, thoughts); list.append(article);
-                });
-                average.textContent = count ? `friends’ average: ${(total / count).toFixed(1)}/10 · ${count} review${count === 1 ? '' : 's'}` : 'no taste testers yet… be the first!';
-                submit.disabled = pending;
-            }, err => { if (token !== generation) return; average.textContent = 'Reviews unavailable right now.'; status.textContent = 'Could not load reviews. Please try again later.'; console.error(err); });
-        }
-        form.addEventListener('submit', async e => {
-            e.preventDefault(); if (!active || submit.disabled) return; const id = active, token = generation;
-            const name = el('review-name').value.trim(), thoughts = el('review-thoughts').value.trim(), rating = el('review-rating').valueAsNumber;
-            if (!name || !thoughts || !Number.isFinite(rating) || rating < 0 || rating > 10) return;
-            pending = true; submit.disabled = true; status.textContent = 'Sending your review…';
-            try { await addDoc(collection(db, 'cookies', id, 'reviews'), { name, thoughts, rating, createdAt: serverTimestamp() }); if (token === generation) { form.reset(); status.textContent = 'thank you for taste testing! ♡'; } }
-            catch (err) { if (token === generation) status.textContent = 'Could not submit your review. Please try again.'; console.error(err); }
-            finally { if (token === generation) { pending = false; submit.disabled = false; } }
-        });
-        window.addEventListener('hashchange', loadReviews); loadReviews();
+    <script>
+        (() => {
+            const url = 'https://creboqgcfnuvobeoyokg.supabase.co/rest/v1/cookie_reviews';
+            const key = 'sb_publishable_zHKaI3lFE582QyHcAI0r1A_d_LrvG48';
+            const el = id => document.getElementById(id);
+            const form = el('review-form'), submit = el('review-submit'), status = el('review-status'), list = el('review-list'), average = el('review-average');
+            let active = null, generation = 0, pending = false, loading = false;
+            async function request(params = '', options = {}) {
+                const controller = new AbortController(); const timer = setTimeout(() => controller.abort(), 15000);
+                try {
+                    const response = await fetch(url + params, { ...options, signal: controller.signal, headers: { apikey: key, 'Content-Type': 'application/json', ...options.headers } });
+                    if (!response.ok) { const error = await response.json().catch(() => ({})); throw new Error(error.message || ('HTTP ' + response.status)); }
+                    return response.status === 204 || options.method === 'POST' ? null : await response.json();
+                } finally { clearTimeout(timer); }
+            }
+            async function loadReviews(token = generation) {
+                if (!active || loading) return; loading = true; const id = active;
+                average.textContent = 'Loading reviews…';
+                try {
+                    let rows = [], offset = 0;
+                    while (true) {
+                        const batch = await request('?cookie_id=eq.' + encodeURIComponent(id) + '&select=id,name,rating,thoughts,created_at&order=created_at.desc,id.desc&limit=500&offset=' + offset);
+                        if (token !== generation) return;
+                        rows.push(...batch); if (batch.length < 500) break; offset += batch.length;
+                    }
+                    list.replaceChildren(); let total = 0;
+                    for (const r of rows) { total += Number(r.rating); const article = document.createElement('article'), head = document.createElement('div'), name = document.createElement('strong'), score = document.createElement('span'), thoughts = document.createElement('p'); head.className = 'review-head'; name.textContent = r.name; score.textContent = '★ ' + r.rating + '/10'; thoughts.textContent = r.thoughts; head.append(name, score); article.append(head, thoughts); list.append(article); }
+                    average.textContent = rows.length ? `friends’ average: ${(total / rows.length).toFixed(1)}/10 · ${rows.length} review${rows.length === 1 ? '' : 's'}` : 'no taste testers yet… be the first!';
+                } catch (err) { if (token === generation) { average.textContent = 'Could not load reviews: ' + err.message; console.error(err); } }
+                finally { if (token === generation) loading = false; }
+            }
+            function routeReviews() { const id = location.hash.slice(1); const next = BAKES.some(b => b.id === id) ? id : null; if (next === active) return; active = next; generation++; pending = false; loading = false; form.reset(); list.replaceChildren(); status.textContent = ''; submit.disabled = !active; if (active) loadReviews(); }
+            form.addEventListener('submit', async e => {
+                e.preventDefault(); if (!active || pending) return; const token = generation, id = active, name = el('review-name').value.trim(), thoughts = el('review-thoughts').value.trim(), rating = el('review-rating').valueAsNumber;
+                if (!name || !thoughts || !Number.isFinite(rating) || rating < 0 || rating > 10) { status.textContent = 'Please enter your name, rating and thoughts.'; return; }
+                pending = true; submit.disabled = true; status.textContent = 'Sending your review…';
+                try { await request('', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ cookie_id: id, name, rating, thoughts }) }); if (token === generation) { form.reset(); status.textContent = 'thank you for taste testing! ♡'; loading = false; await loadReviews(token); } }
+                catch (err) { if (token === generation) status.textContent = 'Could not submit your review: ' + err.message + '. If the request timed out, refresh before trying again.'; console.error(err); }
+                finally { if (token === generation) { pending = false; submit.disabled = false; } }
+            });
+            window.addEventListener('hashchange', routeReviews); routeReviews();
+        })();
     </script>
 </body>
 

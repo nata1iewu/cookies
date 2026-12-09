@@ -1,10 +1,11 @@
+
 /* Edit cookie names, blurbs, recipes, notes, and image paths here. */
 var BAKES = [
     {
-        id: "matcha-truffle",
+        id: "dubai-chewy",
         title: "Dubai Chewy Cookie (두쫀쿠)",
         blurb: "pistachio butter + kataifi center wrapped in chewy chocolate marshmallow",
-        img: "images/matcha-truffle.webp",
+        img: "images/dubai-chewy.webp",
         anim: "",
         rating: 9,
         recipe: `<b>Ingredients</b>
@@ -29,10 +30,10 @@ Assembly:
         notes: "- work fast lols"
     },
     {
-        id: "banana-plate",
+        id: "banana-pudding",
         title: "Banana Pudding Cookie",
         blurb: "banana pudding buttercream + nilla wafer and slice of banana",
-        img: "images/banana-plate.webp",
+        img: "images/banana-pudding.webp",
         anim: "",
         rating: 7.5,
         recipe: `Ingredients
@@ -81,8 +82,7 @@ credits to Ryan Nordheimer!`,
         img: "images/cream-filled-chocolate.webp",
         anim: "",
         rating: 9.1,
-        recipe:
-            `Ingredients
+        recipe: `Ingredients
 • 
 • 
 

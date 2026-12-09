@@ -13,14 +13,14 @@
         rel="stylesheet">
     <style>
         :root {
-            --bg: #dcc7a3;
-            --bg2: #cdb68e;
-            --paper: #ead9b9;
-            --ink: #3b2616;
-            --ink2: #6b4a30;
-            --cocoa: #4a2c1a;
-            --matcha: #6f7a45;
-            --line: #b39a70;
+            --bg: #e6d3b3;
+            --bg2: #d5be98;
+            --paper: #f5ead6;
+            --ink: #3b2b1d;
+            --ink2: #75573c;
+            --cocoa: #4e3c2a;
+            --matcha: #738248;
+            --line: #c2a87e;
             --serif: "Young Serif", Georgia, "Times New Roman", serif;
             --sans: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
             box-sizing: border-box;
@@ -30,36 +30,36 @@
 
         @media (prefers-color-scheme: dark) {
             :root:not([data-theme="light"]) {
-                --bg: #503d31;
-                --bg2: #38251a;
-                --paper: #43301f;
-                --ink: #f0e0c0;
-                --ink2: #cdb18a;
-                --cocoa: #e7cfa3;
-                --matcha: #a9b57a;
-                --line: #6b5238
+                --bg: #2e2117;
+                --bg2: #3b2b1e;
+                --paper: #473526;
+                --ink: #f4e7d0;
+                --ink2: #cbb28e;
+                --cocoa: #ecd6b0;
+                --matcha: #a8b878;
+                --line: #6c533c;
             }
         }
 
         :root[data-theme="dark"] {
-            --bg: #2a1b12;
-            --bg2: #38251a;
-            --paper: #43301f;
-            --ink: #f0e0c0;
-            --ink2: #cdb18a;
-            --cocoa: #e7cfa3;
-            --matcha: #a9b57a;
-            --line: #6b5238
+            --bg: #2e2117;
+            --bg2: #3b2b1e;
+            --paper: #473526;
+            --ink: #f4e7d0;
+            --ink2: #cbb28e;
+            --cocoa: #ecd6b0;
+            --matcha: #a8b878;
+            --line: #6c533c;
         }
 
         html {
-            scroll-padding-top: env(safe-area-inset-top, 0px)
+            scroll-padding-top: env(safe-area-inset-top, 0px);
         }
 
         *,
         *::before,
         *::after {
-            box-sizing: border-box
+            box-sizing: border-box;
         }
 
         body {
@@ -67,64 +67,111 @@
             background: var(--bg);
             color: var(--ink);
             font: 400 1.05rem/1.6 var(--sans);
-            min-height: 100vh
+            min-height: 100vh;
+            overflow-x: hidden;
         }
 
         a {
-            color: inherit
+            color: inherit;
         }
 
         :focus-visible {
             outline: 3px solid var(--matcha);
             outline-offset: 3px;
-            border-radius: 6px
+            border-radius: 6px;
         }
 
         .wrap {
             max-width: 1000px;
             margin: 0 auto;
-            padding: 0 1.25rem
+            padding: 0 1.25rem;
         }
 
         [hidden] {
-            display: none !important
+            display: none !important;
+        }
+
+        /* Cozy animations */
+        @keyframes cardPopIn {
+            0% {
+                opacity: 0;
+                transform: translateY(18px) scale(0.97);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes treatFloat {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(-1.5deg);
+            }
+
+            50% {
+                transform: translateY(-6px) rotate(1.8deg);
+            }
+        }
+
+        @keyframes treatWiggle {
+            0% {
+                transform: scale(1.06) rotate(0deg);
+            }
+
+            35% {
+                transform: scale(1.1) rotate(-4deg);
+            }
+
+            70% {
+                transform: scale(1.1) rotate(3deg);
+            }
+
+            100% {
+                transform: scale(1.08) rotate(2deg);
+            }
         }
 
         /* home */
         .hero {
             padding: 3rem 0 1rem;
-            text-align: center
+            text-align: center;
+            animation: cardPopIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
         }
 
         .hero h1 {
             font: 400 clamp(2.4rem, 7vw, 4.2rem)/1.05 var(--serif);
             margin: 0;
-            color: var(--cocoa)
+            color: var(--cocoa);
+            letter-spacing: -0.01em;
         }
 
         .hero p {
             margin: .9rem auto 0;
             max-width: 34ch;
-            color: var(--ink2)
+            color: var(--ink2);
         }
 
         .stage {
             position: relative;
-            margin: 1.5rem 0 0
+            margin: 1.5rem 0 0;
         }
 
         .track {
             display: flex;
+            align-items: stretch;
             gap: 1.25rem;
             overflow-x: auto;
             scroll-snap-type: x mandatory;
-            padding: 1.5rem max(1.25rem, calc(50% - 170px)) 2rem;
+            padding: 1.5rem 1.25rem 2rem;
             scrollbar-width: none;
-            -webkit-overflow-scrolling: touch
+            -webkit-overflow-scrolling: touch;
         }
 
         .track::-webkit-scrollbar {
-            display: none
+            display: none;
         }
 
         .card {
@@ -139,14 +186,35 @@
             display: flex;
             flex-direction: column;
             gap: .9rem;
-            transition: transform .25s, box-shadow .25s;
-            box-shadow: 6px 6px 0 var(--cocoa)
+            opacity: 0.52;
+            filter: saturate(0.82);
+            transform: scale(0.94);
+            transition:
+                transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1),
+                box-shadow 0.28s ease,
+                opacity 0.32s ease,
+                filter 0.32s ease;
+            box-shadow: 4px 4px 0 var(--cocoa);
+        }
+
+        .card.is-active {
+            opacity: 1;
+            filter: saturate(1);
+            transform: scale(1);
+            box-shadow: 7px 7px 0 var(--cocoa);
         }
 
         .card:hover,
         .card:focus-visible {
-            transform: translate(-2px, -3px) rotate(-1deg);
-            box-shadow: 9px 10px 0 var(--cocoa)
+            opacity: 1;
+            filter: saturate(1);
+            transform: translate(-3px, -5px) rotate(-1.5deg) scale(1.01);
+            box-shadow: 10px 11px 0 var(--cocoa);
+        }
+
+        .card:active {
+            transform: translate(1px, 1px) scale(0.99);
+            box-shadow: 4px 4px 0 var(--cocoa);
         }
 
         .pic {
@@ -154,34 +222,53 @@
             display: grid;
             place-items: center;
             background: var(--bg2);
-            border-radius: 20px 20px 20px 6px
+            border-radius: 20px 20px 20px 6px;
+            overflow: hidden;
         }
 
         .pic img {
             max-width: 86%;
             max-height: 86%;
             object-fit: contain;
-            display: block
+            display: block;
+            animation: treatFloat 4.2s ease-in-out infinite;
+            transition: transform 0.3s ease;
+        }
+
+        .card:nth-child(2n) .pic img {
+            animation-delay: -1.4s;
+            animation-duration: 4.8s;
+        }
+
+        .card:nth-child(3n) .pic img {
+            animation-delay: -2.7s;
+            animation-duration: 3.9s;
+        }
+
+        .card:hover .pic img,
+        .card:focus-visible .pic img {
+            animation: treatWiggle 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
         }
 
         .card h2 {
             font: 400 1.45rem/1.15 var(--serif);
             margin: 0;
-            color: var(--cocoa)
+            color: var(--cocoa);
         }
 
         .card span {
             color: var(--ink2);
-            font-size: .95rem
+            font-size: .95rem;
         }
 
         .arrows {
             display: flex;
             justify-content: center;
-            gap: .75rem
+            gap: .75rem;
         }
 
-        .arrows button {
+        .arrows button,
+        .dnav-btn {
             width: 3rem;
             height: 3rem;
             border-radius: 50%;
@@ -189,48 +276,86 @@
             background: var(--paper);
             color: var(--cocoa);
             font: 700 1.3rem/1 var(--sans);
-            cursor: pointer
+            cursor: pointer;
+            box-shadow: 3px 3px 0 var(--cocoa);
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
         }
 
-        .arrows button:hover {
+        .arrows button:hover,
+        .dnav-btn:hover {
             background: var(--cocoa);
-            color: var(--bg)
+            color: var(--bg);
+            transform: translateY(-2px) scale(1.06);
+            box-shadow: 4px 5px 0 var(--cocoa);
+        }
+
+        .arrows button:active,
+        .dnav-btn:active {
+            transform: translateY(1px) scale(0.95);
+            box-shadow: 1px 1px 0 var(--cocoa);
         }
 
         .foot {
             text-align: center;
             color: var(--ink2);
             font-size: .95rem;
-            padding: 2.5rem 0 3rem
+            padding: 2.5rem 0 3rem;
         }
 
         /* detail */
+        .dbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+
+        .dnav {
+            display: flex;
+            align-items: center;
+            gap: .6rem;
+        }
+
+        .dcount {
+            font-size: .95rem;
+            color: var(--ink2);
+            font-weight: 500;
+            min-width: 3.5rem;
+            text-align: center;
+        }
+
         .back {
             display: inline-block;
-            margin: 1.5rem 0 0;
             padding: .5rem 1rem;
             border: 2px solid var(--cocoa);
             border-radius: 999px;
             text-decoration: none;
             font-weight: 700;
-            color: var(--cocoa)
+            color: var(--cocoa);
+            background: var(--paper);
+            box-shadow: 3px 3px 0 var(--cocoa);
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, color 0.2s ease;
         }
 
         .back:hover {
             background: var(--cocoa);
-            color: var(--bg)
+            color: var(--bg);
+            transform: translateX(-2px);
         }
 
         .dhead {
             display: grid;
             gap: 1.5rem;
-            padding: 1.5rem 0 2rem
+            padding: 1.5rem 0 2rem;
+            animation: cardPopIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
         }
 
         @media(min-width:820px) {
             .dhead {
                 grid-template-columns: 1.1fr 1fr;
-                align-items: center
+                align-items: center;
             }
         }
 
@@ -242,43 +367,45 @@
             box-shadow: 8px 8px 0 var(--cocoa);
             display: grid;
             place-items: center;
-            aspect-ratio: 4/3
+            aspect-ratio: 4/3;
         }
 
         .frame img {
             width: 100%;
             height: 100%;
             object-fit: contain;
-            display: block
+            display: block;
         }
 
         .frame img.still {
             width: 86%;
             height: auto;
-            max-height: 86%
+            max-height: 86%;
+            animation: treatFloat 4.5s ease-in-out infinite;
         }
 
         .dhead h1 {
             font: 400 clamp(2rem, 5vw, 3.2rem)/1.08 var(--serif);
             margin: 0 0 .6rem;
-            color: var(--cocoa)
+            color: var(--cocoa);
         }
 
         .dhead p {
             margin: 0;
             color: var(--ink2);
-            max-width: 36ch
+            max-width: 36ch;
         }
 
         .cols {
             display: grid;
             gap: 1.5rem;
-            padding-bottom: 3.5rem
+            padding-bottom: 3.5rem;
+            animation: cardPopIn 0.55s 0.08s cubic-bezier(0.22, 1, 0.36, 1) both;
         }
 
         @media(min-width:820px) {
             .cols {
-                grid-template-columns: 1fr 1fr
+                grid-template-columns: 1fr 1fr;
             }
         }
 
@@ -286,37 +413,37 @@
             background: var(--paper);
             border: 2px solid var(--line);
             border-radius: 20px;
-            padding: 1.4rem 1.5rem
+            padding: 1.4rem 1.5rem;
+            box-shadow: 4px 4px 0 rgba(78, 60, 42, 0.14);
         }
 
         .sheet h2 {
             font: 400 1.5rem/1.2 var(--serif);
             margin: 0 0 .6rem;
-            color: var(--cocoa)
+            color: var(--cocoa);
         }
 
-        .sheet .edit {
+        .sheet .entry {
             min-height: 9rem;
             white-space: pre-wrap;
-            outline: none;
-            border-radius: 10px
+            border-radius: 10px;
         }
 
-        .sheet .edit:focus {
-            background: var(--bg);
-            box-shadow: 0 0 0 3px var(--matcha)
-        }
-
-        .sheet .edit:empty::before {
+        .sheet .entry:empty::before {
             content: attr(data-ph);
             color: var(--ink2);
-            opacity: .75
+            opacity: .75;
         }
 
-        .tip {
-            font-size: .9rem;
-            color: var(--ink2);
-            margin: .75rem 0 0
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
         }
     </style>
 </head>
@@ -340,7 +467,14 @@
 
     <main id="detail" hidden>
         <div class="wrap">
-            <a class="back" href="#home">Back to all bakes</a>
+            <div class="dbar">
+                <a class="back" href="#home">Back to all bakes</a>
+                <div class="dnav">
+                    <button class="dnav-btn" id="dprev" aria-label="Previous recipe">‹</button>
+                    <span class="dcount" id="dcount"></span>
+                    <button class="dnav-btn" id="dnext" aria-label="Next recipe">›</button>
+                </div>
+            </div>
             <div class="dhead">
                 <div class="frame" id="frame"></div>
                 <div>
@@ -351,76 +485,195 @@
             <div class="cols">
                 <section class="sheet">
                     <h2>Recipe</h2>
-                    <div class="edit" id="recipe" contenteditable="true" spellcheck="true"></div>
-                    <p class="tip">Click the text to edit. It saves automatically in this browser.</p>
+                    <div class="entry" id="recipe"></div>
                 </section>
                 <section class="sheet">
                     <h2>My notes</h2>
-                    <div class="edit" id="notes" contenteditable="true" spellcheck="true"></div>
-                    <p class="tip">What worked, what I’d change next time.</p>
+                    <div class="entry" id="notes"></div>
                 </section>
             </div>
         </div>
     </main>
 
+    <script src="bakes.js"></script>
     <script>
-        /* Edit names, blurbs and starter text here. */
-        var BAKES = [
-            {
-                id: "matcha-truffle", title: "Dubai Chewy Cookie (두쫀쿠)", blurb: "pistachio butter + kataifi center wrapped in chewy chocolate marshmallow", img: "images/matcha-truffle.webp", anim: "images/matcha-truffle.gif",
-                recipe: "Ingredients\n• \n• \n\nSteps\n1. \n2. ", notes: ""
-            },
-            {
-                id: "banana-plate", title: "Banana Pudding Cookie", blurb: "banana pudding buttercream + nilla wafer and slice of banana", img: "images/banana-plate.webp", anim: "images/banana-plate.gif",
-                recipe: "Ingredients\n• \n• \n\nSteps\n1. \n2. ", notes: ""
-            },
-            {
-                id: "cookie", title: "Thai Tea Cookie", blurb: "thai tea flavor + white chocolate chips", img: "images/cookie.webp", anim: "",
-                recipe: "Ingredients\n• \n• \n\nSteps\n1. \n2. ", notes: ""
-            },
-            {
-                id: "cream-filled-chocolate", title: "Churro Cheesecake Cookie", blurb: "cinnamon sugar coating with yummy cheesecake filling inside", img: "images/cream-filled-chocolate.webp", anim: "",
-                recipe: "Ingredients\n• \n• \n\nSteps\n1. \n2. ", notes: ""
-            }
-        ];
-
         var $ = function (i) { return document.getElementById(i) };
         var track = $("track");
-        BAKES.forEach(function (b) {
-            var a = document.createElement("a"); a.className = "card"; a.href = "#" + b.id;
+        var currentIndex = -1;
+        var jumping = false;
+
+        function makeCard(b, isClone) {
+            var a = document.createElement("a");
+            a.className = "card";
+            a.href = "#" + b.id;
+            if (isClone) {
+                a.tabIndex = -1;
+                a.setAttribute("aria-hidden", "true");
+            }
             a.innerHTML = '<div class="pic"><img alt="" src="' + b.img + '"></div><h2></h2><span></span>';
             a.querySelector("h2").textContent = b.title;
             a.querySelector("span").textContent = b.blurb;
             a.querySelector("img").alt = b.title;
-            track.appendChild(a);
+            return a;
+        }
+
+        // Render 3 copies: [before clones] + [main set] + [after clones] for infinite loop
+        [true, false, true].forEach(function (isClone) {
+            BAKES.forEach(function (b) {
+                track.appendChild(makeCard(b, isClone));
+            });
         });
-        function step(d) { var c = track.querySelector(".card"); track.scrollBy({ left: d * (c.offsetWidth + 20), behavior: "smooth" }) }
+
+        function updateActiveCard() {
+            var cards = track.querySelectorAll(".card");
+            if (!cards.length) return;
+            var trackCenter = track.scrollLeft + track.clientWidth / 2;
+            var closest = null;
+            var minDist = Infinity;
+
+            cards.forEach(function (card) {
+                var cardCenter = card.offsetLeft + card.offsetWidth / 2;
+                var dist = Math.abs(trackCenter - cardCenter);
+                if (dist < minDist) {
+                    minDist = dist;
+                    closest = card;
+                }
+            });
+
+            cards.forEach(function (card) {
+                card.classList.toggle("is-active", card === closest);
+            });
+        }
+
+        function getLoopSpan() {
+            var cards = track.querySelectorAll(".card");
+            if (cards.length <= BAKES.length) return 0;
+            return cards[BAKES.length].offsetLeft - cards[0].offsetLeft;
+        }
+
+        function centerCard(cardIndex, smooth) {
+            var cards = track.querySelectorAll(".card");
+            var target = cards[cardIndex];
+            if (!target) return;
+            var left = target.offsetLeft - (track.clientWidth - target.offsetWidth) / 2;
+            track.scrollTo({ left: left, behavior: smooth ? "smooth" : "auto" });
+            updateActiveCard();
+        }
+
+        function initLoopPosition() {
+            if ($("home").hidden) return;
+            jumping = true;
+            centerCard(BAKES.length, false);
+            requestAnimationFrame(function () {
+                updateActiveCard();
+                jumping = false;
+            });
+        }
+
+        track.addEventListener("scroll", function () {
+            updateActiveCard();
+            if (jumping) return;
+            var span = getLoopSpan();
+            if (!span) return;
+            var minSafe = span * 0.45;
+            var maxSafe = span * 1.55;
+            if (track.scrollLeft < minSafe) {
+                jumping = true;
+                track.style.scrollSnapType = "none";
+                track.scrollLeft += span;
+                updateActiveCard();
+                requestAnimationFrame(function () {
+                    track.style.scrollSnapType = "";
+                    jumping = false;
+                });
+            } else if (track.scrollLeft > maxSafe) {
+                jumping = true;
+                track.style.scrollSnapType = "none";
+                track.scrollLeft -= span;
+                updateActiveCard();
+                requestAnimationFrame(function () {
+                    track.style.scrollSnapType = "";
+                    jumping = false;
+                });
+            }
+        }, { passive: true });
+
+        function step(d) {
+            var c = track.querySelector(".card");
+            if (!c) return;
+            var gap = parseFloat(getComputedStyle(track).gap) || 20;
+            track.scrollBy({ left: d * (c.offsetWidth + gap), behavior: "smooth" });
+        }
+
         $("prev").onclick = function () { step(-1) };
         $("next").onclick = function () { step(1) };
-        track.addEventListener("keydown", function (e) { if (e.key === "ArrowRight") { step(1); e.preventDefault() } if (e.key === "ArrowLeft") { step(-1); e.preventDefault() } });
 
-        function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v) } catch (e) { return null } }
-        var cur = null;
-        function bind(el, key, fallback) {
-            var s = store(key); el.textContent = (s === null || s === undefined) ? fallback : s;
-            el.oninput = function () { store(key, el.innerText) };
+        function goBake(delta) {
+            if (!BAKES.length || currentIndex < 0) return;
+            var nextIdx = (currentIndex + delta + BAKES.length) % BAKES.length;
+            location.hash = "#" + BAKES[nextIdx].id;
         }
+
+        $("dprev").onclick = function () { goBake(-1) };
+        $("dnext").onclick = function () { goBake(1) };
+
+        document.addEventListener("keydown", function (e) {
+            if (!$("detail").hidden) {
+                if (e.key === "ArrowRight") { goBake(1); e.preventDefault(); }
+                if (e.key === "ArrowLeft") { goBake(-1); e.preventDefault(); }
+                return;
+            }
+            if (document.activeElement === track || track.contains(document.activeElement)) {
+                if (e.key === "ArrowRight") { step(1); e.preventDefault(); }
+                if (e.key === "ArrowLeft") { step(-1); e.preventDefault(); }
+            }
+        });
+
         function route() {
-            var h = location.hash.slice(1), b = BAKES.filter(function (x) { return x.id === h })[0];
-            $("home").hidden = !!b; $("detail").hidden = !b;
-            if (!b) { document.title = "My baking log"; return }
-            cur = b; document.title = b.title + " · My baking log";
-            var f = $("frame"); f.innerHTML = "";
-            var im = document.createElement("img"); im.alt = b.title;
-            if (b.anim) { im.src = b.anim } else { im.src = b.img; im.className = "still" }
+            var h = location.hash.slice(1);
+            var idx = BAKES.findIndex(function (x) { return x.id === h });
+            var b = idx >= 0 ? BAKES[idx] : null;
+            currentIndex = idx;
+
+            $("home").hidden = !!b;
+            $("detail").hidden = !b;
+
+            if (!b) {
+                document.title = "My baking log";
+                requestAnimationFrame(initLoopPosition);
+                return;
+            }
+
+            document.title = b.title + " · My baking log";
+            $("dcount").textContent = (idx + 1) + " / " + BAKES.length;
+
+            var f = $("frame");
+            f.innerHTML = "";
+            var im = document.createElement("img");
+            im.alt = b.title;
+            if (b.anim) {
+                im.src = b.anim;
+            } else {
+                im.src = b.img;
+                im.className = "still";
+            }
             f.appendChild(im);
-            $("dtitle").textContent = b.title; $("dblurb").textContent = b.blurb;
+
+            $("dtitle").textContent = b.title;
+            $("dblurb").textContent = b.blurb;
+
             var r = $("recipe"), n = $("notes");
-            r.dataset.ph = "Write your recipe here"; n.dataset.ph = "Write your notes here";
-            bind(r, "recipe:" + b.id, b.recipe); bind(n, "notes:" + b.id, b.notes);
+            r.dataset.ph = "Recipe coming soon";
+            n.dataset.ph = "Notes coming soon";
+            r.innerHTML = b.recipe || "";
+            n.innerHTML = b.notes || "";
+
             window.scrollTo(0, 0);
         }
-        window.addEventListener("hashchange", route); route();
+
+        window.addEventListener("resize", initLoopPosition);
+        window.addEventListener("hashchange", route);
+        route();
     </script>
 </body>
 

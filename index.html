@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>My baking log</title>
+    <meta name="description"
+        content="A cozy personal baking portfolio. A home page shows a swipeable carousel of hand-drawn treats; clicking one opens a page with its animation, recipe and personal notes. Warm tan and cocoa palette, like a scrapbook or recipe journal.">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #dcc7a3;
+            --bg2: #cdb68e;
+            --paper: #ead9b9;
+            --ink: #3b2616;
+            --ink2: #6b4a30;
+            --cocoa: #4a2c1a;
+            --matcha: #6f7a45;
+            --line: #b39a70;
+            --serif: "Young Serif", Georgia, "Times New Roman", serif;
+            --sans: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root:not([data-theme="light"]) {
+                --bg: #503d31;
+                --bg2: #38251a;
+                --paper: #43301f;
+                --ink: #f0e0c0;
+                --ink2: #cdb18a;
+                --cocoa: #e7cfa3;
+                --matcha: #a9b57a;
+                --line: #6b5238
+            }
+        }
+
+        :root[data-theme="dark"] {
+            --bg: #2a1b12;
+            --bg2: #38251a;
+            --paper: #43301f;
+            --ink: #f0e0c0;
+            --ink2: #cdb18a;
+            --cocoa: #e7cfa3;
+            --matcha: #a9b57a;
+            --line: #6b5238
+        }
+
+        html {
+            scroll-padding-top: env(safe-area-inset-top, 0px)
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font: 400 1.05rem/1.6 var(--sans);
+            min-height: 100vh
+        }
+
+        a {
+            color: inherit
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--matcha);
+            outline-offset: 3px;
+            border-radius: 6px
+        }
+
+        .wrap {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 1.25rem
+        }
+
+        [hidden] {
+            display: none !important
+        }
+
+        /* home */
+        .hero {
+            padding: 3rem 0 1rem;
+            text-align: center
+        }
+
+        .hero h1 {
+            font: 400 clamp(2.4rem, 7vw, 4.2rem)/1.05 var(--serif);
+            margin: 0;
+            color: var(--cocoa)
+        }
+
+        .hero p {
+            margin: .9rem auto 0;
+            max-width: 34ch;
+            color: var(--ink2)
+        }
+
+        .stage {
+            position: relative;
+            margin: 1.5rem 0 0
+        }
+
+        .track {
+            display: flex;
+            gap: 1.25rem;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            padding: 1.5rem max(1.25rem, calc(50% - 170px)) 2rem;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch
+        }
+
+        .track::-webkit-scrollbar {
+            display: none
+        }
+
+        .card {
+            flex: 0 0 340px;
+            max-width: 82vw;
+            scroll-snap-align: center;
+            text-decoration: none;
+            background: var(--paper);
+            border: 2px solid var(--cocoa);
+            border-radius: 28px 28px 28px 8px;
+            padding: 1.25rem 1.25rem 1.1rem;
+            display: flex;
+            flex-direction: column;
+            gap: .9rem;
+            transition: transform .25s, box-shadow .25s;
+            box-shadow: 6px 6px 0 var(--cocoa)
+        }
+
+        .card:hover,
+        .card:focus-visible {
+            transform: translate(-2px, -3px) rotate(-1deg);
+            box-shadow: 9px 10px 0 var(--cocoa)
+        }
+
+        .pic {
+            height: 210px;
+            display: grid;
+            place-items: center;
+            background: var(--bg2);
+            border-radius: 20px 20px 20px 6px
+        }
+
+        .pic img {
+            max-width: 86%;
+            max-height: 86%;
+            object-fit: contain;
+            display: block
+        }
+
+        .card h2 {
+            font: 400 1.45rem/1.15 var(--serif);
+            margin: 0;
+            color: var(--cocoa)
+        }
+
+        .card span {
+            color: var(--ink2);
+            font-size: .95rem
+        }
+
+        .arrows {
+            display: flex;
+            justify-content: center;
+            gap: .75rem
+        }
+
+        .arrows button {
+            width: 3rem;
+            height: 3rem;
+            border-radius: 50%;
+            border: 2px solid var(--cocoa);
+            background: var(--paper);
+            color: var(--cocoa);
+            font: 700 1.3rem/1 var(--sans);
+            cursor: pointer
+        }
+
+        .arrows button:hover {
+            background: var(--cocoa);
+            color: var(--bg)
+        }
+
+        .foot {
+            text-align: center;
+            color: var(--ink2);
+            font-size: .95rem;
+            padding: 2.5rem 0 3rem
+        }
+
+        /* detail */
+        .back {
+            display: inline-block;
+            margin: 1.5rem 0 0;
+            padding: .5rem 1rem;
+            border: 2px solid var(--cocoa);
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: 700;
+            color: var(--cocoa)
+        }
+
+        .back:hover {
+            background: var(--cocoa);
+            color: var(--bg)
+        }
+
+        .dhead {
+            display: grid;
+            gap: 1.5rem;
+            padding: 1.5rem 0 2rem
+        }
+
+        @media(min-width:820px) {
+            .dhead {
+                grid-template-columns: 1.1fr 1fr;
+                align-items: center
+            }
+        }
+
+        .frame {
+            background: var(--bg2);
+            border: 2px solid var(--cocoa);
+            border-radius: 32px 32px 32px 8px;
+            overflow: hidden;
+            box-shadow: 8px 8px 0 var(--cocoa);
+            display: grid;
+            place-items: center;
+            aspect-ratio: 4/3
+        }
+
+        .frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block
+        }
+
+        .frame img.still {
+            width: 86%;
+            height: auto;
+            max-height: 86%
+        }
+
+        .dhead h1 {
+            font: 400 clamp(2rem, 5vw, 3.2rem)/1.08 var(--serif);
+            margin: 0 0 .6rem;
+            color: var(--cocoa)
+        }
+
+        .dhead p {
+            margin: 0;
+            color: var(--ink2);
+            max-width: 36ch
+        }
+
+        .cols {
+            display: grid;
+            gap: 1.5rem;
+            padding-bottom: 3.5rem
+        }
+
+        @media(min-width:820px) {
+            .cols {
+                grid-template-columns: 1fr 1fr
+            }
+        }
+
+        .sheet {
+            background: var(--paper);
+            border: 2px solid var(--line);
+            border-radius: 20px;
+            padding: 1.4rem 1.5rem
+        }
+
+        .sheet h2 {
+            font: 400 1.5rem/1.2 var(--serif);
+            margin: 0 0 .6rem;
+            color: var(--cocoa)
+        }
+
+        .sheet .edit {
+            min-height: 9rem;
+            white-space: pre-wrap;
+            outline: none;
+            border-radius: 10px
+        }
+
+        .sheet .edit:focus {
+            background: var(--bg);
+            box-shadow: 0 0 0 3px var(--matcha)
+        }
+
+        .sheet .edit:empty::before {
+            content: attr(data-ph);
+            color: var(--ink2);
+            opacity: .75
+        }
+
+        .tip {
+            font-size: .9rem;
+            color: var(--ink2);
+            margin: .75rem 0 0
+        }
+    </style>
+</head>
+
+<body>
+
+    <main id="home">
+        <div class="wrap hero">
+            <h1>cookie collection</h1>
+            <p>recent cookie creations</p>
+        </div>
+        <div class="stage">
+            <div class="track" id="track" tabindex="0" aria-label="Baked goods carousel"></div>
+            <div class="arrows">
+                <button id="prev" aria-label="Previous treat">‹</button>
+                <button id="next" aria-label="Next treat">›</button>
+            </div>
+        </div>
+        <p class="foot">special shoutout to tiktok recipes and ucsd oven</p>
+    </main>
+
+    <main id="detail" hidden>
+        <div class="wrap">
+            <a class="back" href="#home">Back to all bakes</a>
+            <div class="dhead">
+                <div class="frame" id="frame"></div>
+                <div>
+                    <h1 id="dtitle"></h1>
+                    <p id="dblurb"></p>
+                </div>
+            </div>
+            <div class="cols">
+                <section class="sheet">
+                    <h2>Recipe</h2>
+                    <div class="edit" id="recipe" contenteditable="true" spellcheck="true"></div>
+                    <p class="tip">Click the text to edit. It saves automatically in this browser.</p>
+                </section>
+                <section class="sheet">
+                    <h2>My notes</h2>
+                    <div class="edit" id="notes" contenteditable="true" spellcheck="true"></div>
+                    <p class="tip">What worked, what I’d change next time.</p>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        /* Edit names, blurbs and starter text here. */
+        var BAKES = [
+            {
+                id: "matcha-truffle", title: "Dubai Chewy Cookie (두쫀쿠)", blurb: "pistachio butter + kataifi center wrapped in chewy chocolate marshmallow", img: "images/matcha-truffle.webp", anim: "images/matcha-truffle.gif",
+                recipe: "Ingredients\n• \n• \n\nSteps\n1. \n2. ", notes: ""
+            },
+            {
+                id: "banana-plate", title: "Banana Pudding Cookie", blurb: "banana pudding buttercream + nilla wafer and slice of banana", img: "images/banana-plate.webp", anim: "images/banana-plate.gif",
+                recipe: "Ingredients\n• \n• \n\nSteps\n1. \n2. ", notes: ""
+            },
+            {
+                id: "cookie", title: "Thai Tea Cookie", blurb: "thai tea flavor + white chocolate chips", img: "images/cookie.webp", anim: "",
+                recipe: "Ingredients\n• \n• \n\nSteps\n1. \n2. ", notes: ""
+            },
+            {
+                id: "cream-filled-chocolate", title: "Churro Cheesecake Cookie", blurb: "cinnamon sugar coating with yummy cheesecake filling inside", img: "images/cream-filled-chocolate.webp", anim: "",
+                recipe: "Ingredients\n• \n• \n\nSteps\n1. \n2. ", notes: ""
+            }
+        ];
+
+        var $ = function (i) { return document.getElementById(i) };
+        var track = $("track");
+        BAKES.forEach(function (b) {
+            var a = document.createElement("a"); a.className = "card"; a.href = "#" + b.id;
+            a.innerHTML = '<div class="pic"><img alt="" src="' + b.img + '"></div><h2></h2><span></span>';
+            a.querySelector("h2").textContent = b.title;
+            a.querySelector("span").textContent = b.blurb;
+            a.querySelector("img").alt = b.title;
+            track.appendChild(a);
+        });
+        function step(d) { var c = track.querySelector(".card"); track.scrollBy({ left: d * (c.offsetWidth + 20), behavior: "smooth" }) }
+        $("prev").onclick = function () { step(-1) };
+        $("next").onclick = function () { step(1) };
+        track.addEventListener("keydown", function (e) { if (e.key === "ArrowRight") { step(1); e.preventDefault() } if (e.key === "ArrowLeft") { step(-1); e.preventDefault() } });
+
+        function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v) } catch (e) { return null } }
+        var cur = null;
+        function bind(el, key, fallback) {
+            var s = store(key); el.textContent = (s === null || s === undefined) ? fallback : s;
+            el.oninput = function () { store(key, el.innerText) };
+        }
+        function route() {
+            var h = location.hash.slice(1), b = BAKES.filter(function (x) { return x.id === h })[0];
+            $("home").hidden = !!b; $("detail").hidden = !b;
+            if (!b) { document.title = "My baking log"; return }
+            cur = b; document.title = b.title + " · My baking log";
+            var f = $("frame"); f.innerHTML = "";
+            var im = document.createElement("img"); im.alt = b.title;
+            if (b.anim) { im.src = b.anim } else { im.src = b.img; im.className = "still" }
+            f.appendChild(im);
+            $("dtitle").textContent = b.title; $("dblurb").textContent = b.blurb;
+            var r = $("recipe"), n = $("notes");
+            r.dataset.ph = "Write your recipe here"; n.dataset.ph = "Write your notes here";
+            bind(r, "recipe:" + b.id, b.recipe); bind(n, "notes:" + b.id, b.notes);
+            window.scrollTo(0, 0);
+        }
+        window.addEventListener("hashchange", route); route();
+    </script>
+</body>
+
+</html>

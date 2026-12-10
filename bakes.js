@@ -1,5 +1,5 @@
 
-/* Edit cookie names, blurbs, recipes, notes, and image paths here. */
+/* Edit cookie names, blurbs, recipes, reviews, notes, and image paths here. */
 var BAKES = [
     {
         id: "dubai-chewy",
@@ -8,6 +8,7 @@ var BAKES = [
         img: "images/dubai-chewy.webp",
         anim: "",
         rating: 9.1,
+        review: "yum always",
         recipe: `<b>Ingredients</b>
         - no exact measurements because i eyeball everything with this one
 • marshmallow
@@ -35,8 +36,9 @@ Assembly:
         title: "Banana Pudding Cookie",
         blurb: "banana pudding buttercream + nilla wafer and slice of banana",
         img: "images/banana-pudding.webp",
-        anim: "images/banana-pudding.gif",
-        rating: 7.5,
+        anim: "",
+        rating: 8.5,
+        review: "lowk a bit too sweet but strong banana flavor",
         recipe: `Ingredients
 • 
 • 
@@ -53,6 +55,7 @@ Steps
         img: "images/thai-tea.webp",
         anim: "",
         rating: 8.7,
+        review: "i love thai tea but i wish the cookies were cakier",
         recipe: `<b>Ingredients</b>
 • 2 sticks butter
 • 1.5 cups sugar
@@ -83,6 +86,7 @@ credits: Ryan Nordheimer`,
         img: "images/cream-filled-chocolate.webp",
         anim: "",
         rating: 9,
+        review: "i loved the texture and flavor for this one",
         recipe: `<b>Ingredients</b>
         Cookie:
 • 1/2 cup unsalted brown butter
@@ -117,7 +121,7 @@ Assembly:
 • Bake for 350°F for 10 minutes
 
 credits to @sweetmelibakery on instagram `,
-        notes: "- dorm oven bake 15 mins"
+        notes: "- dorm oven bake 15 mins and whip cheesecake filling longer"
     },
     {
         id: "banana-bread-cookie",
@@ -126,6 +130,7 @@ credits to @sweetmelibakery on instagram `,
         img: "images/banana-cook.webp",
         anim: "",
         rating: 6,
+        review: "",
         recipe: `Ingredients
 • 
 • 
@@ -142,6 +147,7 @@ Steps
         img: "images/smore.webp",
         anim: "",
         rating: 6.5,
+        review: "super tasty very loved by my suite but way too sweet for me",
         recipe: `Ingredients
 • 
 • 
@@ -158,6 +164,7 @@ Steps
         img: "images/purple-potatos.webp",
         anim: "",
         rating: 7.5,
+        review: "it was like ok... idk i liked the cookie but it was just ok",
         recipe: `<b>Ingredients</b>
         Mochi:
 • 1 cup glutinous rice flour
@@ -202,9 +209,10 @@ credits: @sophiah_lim on tiktok`,
         id: "sugar-cookies",
         title: "Sugar Cookies",
         blurb: "regular sugar cookie but better lols",
-        img: "images/sugar.webp",
+        img: "images/sugar-cook.webp",
         anim: "",
         rating: 9,
+        review: "perfect sugar cookie",
         recipe: `<b>Ingredients</b>
 • 3/4 cup unsalted butter at room temp
 • 3/4 cup granulated sugar

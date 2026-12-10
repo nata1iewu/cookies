@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="utf-8">
-    <title>nat's baking log</title>
+    <title>nat's cookie collection</title>
     <meta name="description"
         content="A cozy personal baking portfolio. A home page shows a swipeable carousel of hand-drawn treats; clicking one opens a page with its animation, recipe and personal notes. Warm tan and cocoa palette, like a scrapbook or recipe journal.">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -789,6 +789,33 @@
             color: var(--ink2);
         }
 
+        .reviews .nat-review {
+            background: var(--bg2);
+            border: 1.5px solid var(--line);
+            border-radius: 14px;
+            padding: .85rem 1rem;
+            margin: .8rem 0;
+            box-shadow: 2px 2px 0 var(--line);
+        }
+
+        .nat-review strong {
+            font-family: var(--serif);
+            font-weight: 400;
+            color: var(--cocoa);
+        }
+
+        .cookie-particle {
+            position: fixed;
+            z-index: 100;
+            pointer-events: none;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .frame[role="button"] {
+            cursor: pointer;
+        }
+
         /* Cookie bite: a real clipped silhouette with a matching SVG outline. */
         .bite-wrap {
             position: relative;
@@ -869,8 +896,9 @@
     <main id="home" hidden>
         <div class="wrap hero">
             <h1>cookie collection</h1>
-            <p>recent cookie creations · ranked highest to lowest</p>
-            <p>pls dont flame drawings they're placeholders atm ill improve them pls trust ˙◠˙ </p>
+            <p>recent cookie creations ♡</p>
+            <p id="ranking-status" role="status">loading everyone’s ratings…</p>
+            <p>pls dont flame drawings</p>
         </div>
         <div class="stage">
             <div class="track" id="track" tabindex="0" aria-label="Baked goods carousel"></div>
@@ -879,7 +907,7 @@
                 <button id="next" aria-label="Next treat">›</button>
             </div>
         </div>
-        <p class="foot">special shoutout to tiktok recipes and ucsd oven</p>
+        <p class="foot">special shoutout to the recipes i find online and my dorm oven</p>
     </main>
 
     <main id="detail" hidden>
@@ -893,7 +921,7 @@
                 </div>
             </div>
             <div class="dhead">
-                <div class="frame" id="frame"></div>
+                <div class="frame" id="frame" role="button" tabindex="0" aria-label="Pop mini cookie confetti"></div>
                 <div>
                     <div class="dscore" id="dscore"></div>
                     <h1 id="dtitle"></h1>
@@ -919,6 +947,10 @@
             </div>
             <section class="sheet reviews" id="cookie-reviews" aria-labelledby="review-title" tabindex="-1">
                 <h2 id="review-title">taste tester reviews ˚ʚ♡ɞ˚</h2>
+                <article class="nat-review" id="nat-review" hidden>
+                    <div class="review-head"><strong>nat’s review ♡</strong><span id="nat-score"></span></div>
+                    <p id="nat-thoughts"></p>
+                </article>
                 <p id="review-average" aria-live="polite">Loading reviews…</p>
                 <form id="review-form">
                     <label for="review-name">your name</label>
@@ -949,17 +981,47 @@
         var currentIndex = -1;
         var jumping = false;
 
-        // Sort highest rating (out of 10) to lowest; keep original order for ties or unrated items
-        var SORTED_BAKES = BAKES.map(function (b, i) {
-            return { bake: b, origIndex: i };
-        }).sort(function (a, b) {
-            var ra = typeof a.bake.rating === "number" ? a.bake.rating : -Infinity;
-            var rb = typeof b.bake.rating === "number" ? b.bake.rating : -Infinity;
-            if (rb !== ra) return rb - ra;
-            return a.origIndex - b.origIndex;
-        }).map(function (item) {
-            return item.bake;
-        });
+        var friendRatings = new Map();
+        var SORTED_BAKES = [];
+        function combinedRating(b) {
+            var scores = (friendRatings.get(b.id) || []).slice();
+            if (typeof b.rating === 'number' && Number.isFinite(b.rating)) scores.push(b.rating);
+            return scores.length ? scores.reduce((a, v) => a + v, 0) / scores.length : null;
+        }
+        function refreshRankings() {
+            SORTED_BAKES = BAKES.slice().sort((a, b) => (combinedRating(b) ?? -1) - (combinedRating(a) ?? -1));
+            track.replaceChildren();
+            [true, false, true].forEach(clone => SORTED_BAKES.forEach(b => track.appendChild(makeCard(b, clone))));
+            currentIndex = SORTED_BAKES.findIndex(b => b.id === location.hash.slice(1));
+            if (currentIndex >= 0) updateDetailScore(SORTED_BAKES[currentIndex], currentIndex);
+            if (!$('home').hidden) requestAnimationFrame(initLoopPosition);
+        }
+        function updateDetailScore(b, idx) {
+            var score = formatRating(combinedRating(b));
+            $('dcount').textContent = (idx + 1) + ' / ' + SORTED_BAKES.length;
+            $('dscore').textContent = score ? '★ ' + score + ' average · Rank #' + (idx + 1) : 'Unranked';
+        }
+        function cookieBurst(target, event) {
+            if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            var b = BAKES.find(b => b.id === location.hash.slice(1));
+            if (!b) return;
+            var rect = target.getBoundingClientRect();
+            var x = event && event.detail ? event.clientX : rect.left + rect.width / 2;
+            var y = event && event.detail ? event.clientY : rect.top + rect.height / 2;
+            for (let i = 0; i < 14; i++) {
+                let img = document.createElement('img'); img.src = b.img; img.alt = ''; img.className = 'cookie-particle';
+                let angle = Math.PI * 2 * i / 14 + Math.random() * .35, distance = 55 + Math.random() * 100;
+                img.style.left = x + 'px'; img.style.top = y + 'px'; img.style.width = (16 + Math.random() * 19) + 'px';
+                document.body.append(img);
+                let dx = Math.cos(angle) * distance, dy = Math.sin(angle) * distance;
+                let anim = img.animate([{ transform: 'translate(-50%,-50%) scale(.4)', opacity: 1 }, { transform: `translate(calc(-50% + ${dx}px),calc(-50% + ${dy - 25}px)) rotate(${i * 37}deg) scale(1)`, opacity: 1, offset: .55 }, { transform: `translate(calc(-50% + ${dx * 1.3}px),calc(-50% + ${dy + 85}px)) rotate(${i * 65}deg) scale(.65)`, opacity: 0 }], { duration: 850 + Math.random() * 350, easing: 'ease-out' });
+                anim.onfinish = () => img.remove(); anim.oncancel = () => img.remove();
+            }
+        }
+        $('frame').addEventListener('click', e => cookieBurst($('frame'), e));
+        $('frame').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); cookieBurst($('frame')); } });
+        $('review-jump').addEventListener('click', e => cookieBurst($('review-jump'), e));
+        $('review-submit').addEventListener('click', e => cookieBurst($('review-submit'), e));
 
         function formatRating(rating) {
             if (typeof rating !== "number" || isNaN(rating)) return null;
@@ -974,7 +1036,7 @@
                 a.tabIndex = -1;
                 a.setAttribute("aria-hidden", "true");
             }
-            var ratingText = formatRating(b.rating);
+            var ratingText = formatRating(combinedRating(b));
             var pillHtml = ratingText
                 ? '<span class="score-pill">★ ' + ratingText + '</span>'
                 : '<span class="score-pill unrated">unranked</span>';
@@ -989,12 +1051,7 @@
             return a;
         }
 
-        // Render 3 copies: [before clones] + [main set] + [after clones] for infinite loop
-        [true, false, true].forEach(function (isClone) {
-            SORTED_BAKES.forEach(function (b) {
-                track.appendChild(makeCard(b, isClone));
-            });
-        });
+        refreshRankings();
 
         function updateActiveCard() {
             var cards = track.querySelectorAll(".card");
@@ -1091,6 +1148,7 @@
 
         document.addEventListener("keydown", function (e) {
             if (!$("detail").hidden) {
+                if (e.target.closest("input, textarea, button, [contenteditable]")) return;
                 if (e.key === "ArrowRight") { goBake(1); e.preventDefault(); }
                 if (e.key === "ArrowLeft") { goBake(-1); e.preventDefault(); }
                 return;
@@ -1136,7 +1194,7 @@
             $("detail").hidden = !b;
             resetOven();
             if (showEntrance) {
-                document.title = "My baking log";
+                document.title = "nat's cookie collection";
                 $("home").classList.remove("entered");
                 return;
             }
@@ -1146,16 +1204,17 @@
             }
 
             if (!b) {
-                document.title = "My baking log";
+                document.title = "nat's cookie collection";
                 requestAnimationFrame(initLoopPosition);
                 return;
             }
 
-            document.title = b.title + " · My baking log";
-            $("dcount").textContent = (idx + 1) + " / " + SORTED_BAKES.length;
-
-            var ratingText = formatRating(b.rating);
-            $("dscore").textContent = ratingText ? "★ " + ratingText + " · Rank #" + (idx + 1) : "Unranked";
+            document.title = b.title + " · nat's cookie collection";
+            updateDetailScore(b, idx);
+            $('nat-review').hidden = typeof b.rating !== 'number' && !b.review;
+            $('nat-score').textContent = formatRating(b.rating) || '';
+            $('nat-thoughts').textContent = b.review || '';
+            $('nat-thoughts').hidden = !b.review;
 
             var f = $("frame");
             f.innerHTML = "";
@@ -1205,6 +1264,26 @@
                     return response.status === 204 || options.method === 'POST' ? null : await response.json();
                 } finally { clearTimeout(timer); }
             }
+            let rankingGeneration = 0;
+            async function loadRankings() {
+                const token = ++rankingGeneration;
+                try {
+                    const grouped = new Map(); let offset = 0;
+                    while (true) {
+                        const batch = await request('?select=id,cookie_id,rating&order=id.asc&limit=500&offset=' + offset);
+                        if (token !== rankingGeneration) return;
+                        for (const r of batch) {
+                            if (r.rating == null || !Number.isFinite(Number(r.rating))) continue;
+                            if (!grouped.has(r.cookie_id)) grouped.set(r.cookie_id, []);
+                            grouped.get(r.cookie_id).push(Number(r.rating));
+                        }
+                        if (batch.length < 500) break; offset += batch.length;
+                    }
+                    friendRatings = grouped; refreshRankings();
+                    el('ranking-status').textContent = '';
+                } catch (err) { if (token === rankingGeneration) el('ranking-status').textContent = 'Could not refresh everyone’s ratings; showing available scores.'; }
+            }
+            loadRankings();
             async function loadReviews(token = generation) {
                 if (!active || loading) return; loading = true; const id = active;
                 average.textContent = 'Loading reviews…';
@@ -1217,7 +1296,10 @@
                     }
                     list.replaceChildren(); let total = 0;
                     for (const r of rows) { total += Number(r.rating); const article = document.createElement('article'), head = document.createElement('div'), name = document.createElement('strong'), score = document.createElement('span'), thoughts = document.createElement('p'); head.className = 'review-head'; name.textContent = r.name; score.textContent = '★ ' + r.rating + '/10'; thoughts.textContent = r.thoughts; head.append(name, score); article.append(head, thoughts); list.append(article); }
-                    average.textContent = rows.length ? `friends’ average: ${(total / rows.length).toFixed(1)}/10 · ${rows.length} review${rows.length === 1 ? '' : 's'}` : 'no taste testers yet… be the first!';
+                    const bake = BAKES.find(b => b.id === id);
+                    const scores = rows.map(r => Number(r.rating));
+                    if (typeof bake.rating === 'number') scores.push(bake.rating);
+                    average.textContent = scores.length ? `everyone’s average: ${(scores.reduce((a, b) => a + b, 0) / scores.length).toFixed(1)}/10 · ${scores.length} rating${scores.length === 1 ? '' : 's'} · ${rows.length} friend review${rows.length === 1 ? '' : 's'}` : 'no taste testers yet… be the first!';
                 } catch (err) { if (token === generation) { average.textContent = 'Could not load reviews: ' + err.message; console.error(err); } }
                 finally { if (token === generation) loading = false; }
             }
@@ -1226,7 +1308,7 @@
                 e.preventDefault(); if (!active || pending) return; const token = generation, id = active, name = el('review-name').value.trim(), thoughts = el('review-thoughts').value.trim(), rating = el('review-rating').valueAsNumber;
                 if (!name || !thoughts || !Number.isFinite(rating) || rating < 0 || rating > 10) { status.textContent = 'Please enter your name, rating and thoughts.'; return; }
                 pending = true; submit.disabled = true; status.textContent = 'Sending your review…';
-                try { await request('', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ cookie_id: id, name, rating, thoughts }) }); if (token === generation) { form.reset(); status.textContent = 'thank you for taste testing! ♡'; loading = false; await loadReviews(token); } }
+                try { await request('', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ cookie_id: id, name, rating, thoughts }) }); loadRankings(); if (token === generation) { form.reset(); status.textContent = 'thank you for taste testing! ♡'; loading = false; await loadReviews(token); } }
                 catch (err) { if (token === generation) status.textContent = 'Could not submit your review: ' + err.message + '. If the request timed out, refresh before trying again.'; console.error(err); }
                 finally { if (token === generation) { pending = false; submit.disabled = false; } }
             });

@@ -50,7 +50,7 @@ Steps
         id: "cookie",
         title: "Thai Tea Cookie",
         blurb: "thai tea flavor + white chocolate chips",
-        img: "images/cookie.webp",
+        img: "images/thai-tea.webp",
         anim: "",
         rating: 8.7,
         recipe: `<b>Ingredients</b>
@@ -123,7 +123,7 @@ credits to @sweetmelibakery on instagram `,
         id: "banana-bread-cookie",
         title: "Banana Bread Cookie",
         blurb: "banana bread but a cookie",
-        img: "images/banana-bread.webp",
+        img: "images/banana-cook.webp",
         anim: "",
         rating: 6,
         recipe: `Ingredients
@@ -139,7 +139,7 @@ Steps
         id: "smores-cookies",
         title: "S'mores Cookies (Chocolate Chip & Brownie)",
         blurb: "chocolate chip and brownie dough with graham cracker bottom and gooey marshmallow + chocolate center",
-        img: "images/smores.webp",
+        img: "images/smore.webp",
         anim: "",
         rating: 6.5,
         recipe: `Ingredients
@@ -149,13 +149,13 @@ Steps
 Steps
 1. 
 2. `,
-        notes: ""
+        notes: "-too sweet"
     },
     {
         id: "purple-sweet-potato-mochi",
         title: "Purple Sweet Potato Mochi Cookies",
         blurb: "sweet potato crinkle cookie with a chewy mochi center",
-        img: "images/ppsp.webp",
+        img: "images/purple-potatos.webp",
         anim: "",
         rating: 7.5,
         recipe: `<b>Ingredients</b>
@@ -202,7 +202,7 @@ credits: @sophiah_lim on tiktok`,
         id: "sugar-cookies",
         title: "Sugar Cookies",
         blurb: "regular sugar cookie but better lols",
-        img: "images/sugar-cookie.webp",
+        img: "images/sugar.webp",
         anim: "",
         rating: 9,
         recipe: `<b>Ingredients</b>
